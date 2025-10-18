@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Blog de Gerencia y Mercadeo</title> 
+  <style>
+    /* 🌸 ESTILOS GENERALES */
+    body {
+      margin: 0;
+      font-family: "Poppins", Arial, sans-serif;
+      background-color: #fff7fb;
+      color: #4a4a4a;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh; /* mantiene el footer abajo */
+      box-sizing: border-box;
+    }
+
+    main {
+      flex: 1 0 auto;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    /* 💜 ENCABEZADO */
+    header {
+      background: linear-gradient(to right, #f062b5, #ffc0dd, #ffb2c9);
+      color: white;
+      text-align: center;
+      padding: 40px 0;
+      font-size: 2.2em;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+      border-bottom: 3px solid #f78ecf;
+      animation: aparecer 1.5s ease;
+    }
+
+    /* ✨ MENÚ DE NAVEGACIÓN */
+    nav {
+      background-color: #ff9cd6;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      border-bottom: 2px solid #fd9bc9;
+    }
+
+    nav a {
+      color: white;
+      padding: 14px 22px;
+      text-decoration: none;
+      font-weight: bold;
+      text-transform: uppercase;
+      transition: background 0.3s, transform 0.3s;
+      letter-spacing: 1px;
+    }
+
+    nav a:hover {
+      background-color: #f3b8ce;
+      transform: scale(1.1);
+      border-radius: 6px;
+    }
+
+    /* 🩷 SECCIONES */
+    section {
+      display: none;
+      padding: 40px 20px;
+      max-width: 1000px;
+      margin: 40px auto;
+      background-color: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      animation: aparecer 0.5s ease;
+      overflow: visible;
+    }
+
+    section.active {
+      display: block;
+    }
+
+    @keyframes aparecer {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      color: #de56e2;
+      border-bottom: 2px solid #f77dd4fd;
+      display: inline-block;
+      padding-bottom: 5px;
+    }
+
+    h3 {
+      color: #c550aa;
+      margin-top: 0;
+    }
+
+    p {
+      line-height: 1.7;
+      font-size: 1.05em;
+    }
+
+    /* 👩 PERFIL */
+    .perfil { text-align: center; }
+    .perfil h2 { color: #ec79f0; margin-bottom: 10px; }
+    .perfil p {
+      color: #555;
+      max-width: 650px;
+      margin: 0 auto 15px;
+      font-size: 1.1em;
+    }
+
+    /* 💫 BLOQUES INFORMATIVOS */
+    .info-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+      margin-top: 30px;
+      align-items: start;
+    }
+
+    .info-box {
+      background-color: #fff0f7;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .info-box:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+    }
+
+    /* 💐 PIE DE PÁGINA */
+    footer {
+      background-color: #b06ab3;
+      color: white;
+      text-align: center;
+      padding: 15px 0;
+      font-size: 0.95em;
+      width: 100%;
+      box-sizing: border-box;
+      clear: both;
+      position: relative;
+      margin-top: 40px;
+      left: 0;
+      bottom: 0;
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+
+    /* 📱 RESPONSIVO */
+    @media (max-width: 768px) {
+      header { font-size: 1.8em; }
+      nav a { padding: 10px 16px; font-size: 0.9em; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 💜 ENCABEZADO -->
+  <header>Blog de Gerencia y Mercadeo</header>
+
+  <!-- 🌸 MENÚ -->
+  <nav>
+    <a href="#" onclick="mostrarSeccion('inicio')">Inicio</a>
+    <a href="#" onclick="mostrarSeccion('perfil')">Perfil</a>
+    <a href="#" onclick="mostrarSeccion('modulo1')">Módulo 1</a>
+    <a href="#" onclick="mostrarSeccion('modulo2')">Módulo 2</a>
+    <a href="#" onclick="mostrarSeccion('modulo3')">Módulo 3</a>
+    <a href="#" onclick="mostrarSeccion('modulo4')">Módulo 4</a>
+  </nav>
+
+  <main>
+    <!-- 🏠 INICIO -->
+    <section id="inicio" class="active">
+      <h2>Bienvenidos</h2>
+      <p>
+        Bienvenida a este espacio digital donde exploraremos las áreas de <strong>Gerencia</strong> y <strong>Mercadeo</strong>.
+        Este blog está diseñado para reflejar tu crecimiento profesional, creatividad y aprendizaje en cada módulo del subproyecto. 💼✨
+      </p>
+    </section>
+
+    <!-- 👩 PERFIL -->
+    <section id="perfil">
+      <div class="perfil">
+        <h2>Milena Peña</h2>
+        <p><strong>Carrera:</strong> Ingeniería en Informática</p>
+        <p>
+          Soy estudiante de Ingeniería Informática cursando el séptimo semestre. Me apasiona la gestión tecnológica, 
+          el liderazgo en proyectos y el uso de herramientas digitales para potenciar la innovación educativa.
+        </p>
+      </div>
+    </section>
+
+    <!-- 📘 MÓDULO 1 -->
+    <section id="modulo1">
+      <h2>Módulo 1 – Introducción a la Gerencia y Mercadeo</h2>
+      <p>
+        En este módulo se desarrollan las primeras actividades del subproyecto relacionadas con los fundamentos de gerencia,
+        liderazgo y estrategias de mercado. Aquí se incluyen las reflexiones, evidencias y análisis realizados.
+      </p>
+
+      <div class="info-container">
+        <div class="info-box">
+          <h3>📄 Actividad 1 – Conceptos Fundamentales de la Gerencia</h3>
+          <h4>📌 1. Planificación Estratégica</h4>
+          <p><strong>Definición:</strong> Es el proceso formal y continuo mediante el cual una organización analiza su entorno y capacidades internas, establece objetivos a mediano y largo plazo, y define las acciones necesarias para alcanzarlos.</p>
+          <p><strong>Justificación y ejemplo:</strong> Permite alinear recursos, reducir incertidumbre y coordinar esfuerzos. Por ejemplo, una empresa financiera que migra su infraestructura tecnológica a la nube establece metas, plazos y KPIs claros.</p>
+          <ul>
+            <li>Orienta la priorización de proyectos de desarrollo de software.</li>
+            <li>Define arquitecturas tecnológicas y roadmaps de TI.</li>
+            <li>Permite alinear sprints y backlog con objetivos estratégicos.</li>
+          </ul>
+          <p><strong>Fuente:</strong> George, B., Walker, R. M., & Monster, J. G. (2019).</p>
+
+          <h4>📌 2. Liderazgo</h4>
+          <p><strong>Definición:</strong> Conjunto de habilidades, comportamientos y valores que permiten influir, guiar y motivar a las personas para alcanzar objetivos compartidos.</p>
+          <p><strong>Ejemplo:</strong> Un líder técnico que promueve buenas prácticas mejora la calidad del código y la colaboración.</p>
+          <ul>
+            <li>Incrementa la productividad y cohesión de los equipos TI.</li>
+            <li>Mejora la toma de decisiones técnicas.</li>
+            <li>Fortalece la cultura colaborativa en entornos ágiles.</li>
+          </ul>
+          <p><strong>Fuente:</strong> Harvard Business Publishing Corporate Learning (2023).</p>
+
+          <h4>📌 3. Gestión del Cambio</h4>
+          <p><strong>Definición:</strong> Aplica procesos y herramientas para preparar, equipar y apoyar a las personas en la adopción de nuevas tecnologías, procesos o estructuras.</p>
+          <p><strong>Ejemplo:</strong> Una empresa que implementa un nuevo ERP con formación y comunicación logra adopción exitosa.</p>
+          <ul>
+            <li>Reduce resistencia en migraciones tecnológicas.</li>
+            <li>Facilita la adopción de herramientas como DevOps o la nube.</li>
+            <li>Aumenta el éxito de la transformación digital.</li>
+          </ul>
+          <p><strong>Fuente:</strong> Prosci (2022).</p>
+
+          <h4>📌 4. Toma de Decisiones</h4>
+          <p><strong>Definición:</strong> Selección de alternativas mediante análisis de datos e intuición.</p>
+          <p><strong>Ejemplo:</strong> Un product manager usa métricas de una app para decidir sobre nuevas funciones.</p>
+          <ul>
+            <li>Prioriza funcionalidades y proyectos.</li>
+            <li>Facilita decisiones arquitectónicas críticas.</li>
+            <li>Mejora la gestión operativa y técnica.</li>
+          </ul>
+          <p><strong>Fuente:</strong> Harvard Business Review (2024).</p>
+
+          <h4>📌 5. Estructura Organizacional y Desarrollo de Equipos</h4>
+          <p><strong>Definición:</strong> Diseño formal de roles, responsabilidades y relaciones dentro de la organización.</p>
+          <p><strong>Ejemplo:</strong> Las empresas tecnológicas con squads y tribes logran autonomía y colaboración efectiva.</p>
+          <ul>
+            <li>Distribuye responsabilidades de manera clara.</li>
+            <li>Favorece la comunicación y trabajo colaborativo.</li>
+            <li>Permite implementar metodologías ágiles.</li>
+          </ul>
+          <p><strong>Fuente:</strong> Team Topologies (2025); Atlassian (2024).</p>
+        </div>
+
+        <div class="info-box">
+          <h3>📝 Actividad 2</h3>
+          <p>Aquí se documentará la segunda actividad del módulo.</p>
+
+          <p>
+            📎 <strong>En el siguiente enlace puedes acceder al material de prueba:</strong><br>
+            <a href="https://drive.google.com/file/d/1cXDPKPe3QDVpZt5w6db9A0g0hq9uy_vE/view?usp=drivesdk"
+               target="_blank"
+               style="color:#a64ca6; font-weight:bold; text-decoration:none;">
+               ⭐ Ver infografía en Google Drive
+            </a>
+          </p>
+
+          <div style="text-align:center; margin-top:15px;">
+            <img src="gerencia/gerencia.jpg" alt="" style="width:90%; border-radius:10px; display:block; margin:auto;">
+          </div>
+        </div>
+      </div> 
+     <!-- 🆕 ACTIVIDAD 3 -->
+        <div class="info-box">
+
+          <h3>🎥 Actividad 3 – Presentación en Video</h3>
+          <p>En esta actividad se presentará un análisis en formato audiovisual relacionado con los temas vistos en el módulo.</p>
+          <p><strong>Indicaciones:</strong> El video puede contener presentaciones, exposiciones orales o ejemplos prácticos de gerencia.</p>
+
+          <!-- VIDEO -->
+          <div style="text-align:center; margin-top:15px;">
+            <iframe width="100%" height="250"
+              src="https://www.youtube.com/embed/tOVplTXle6k"
+              title="Video de Actividad 3"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+              style="border-radius:10px;">
+            </iframe>
+          </div>
+
+          <!-- ENLACE A DOCUMENTO DE GOOGLE DRIVE -->
+          <p style="margin-top:15px; text-align:center;">
+            📎 <strong>Accede al documento relacionado:</strong><br>
+            <a href="https://drive.google.com/file/d/1gsTp0caNDIswez5SacTAxneTS1xtmLIc/view?usp=drivesdk"
+               target="_blank"
+               style="color:#a64ca6; font-weight:bold; text-decoration:none;">
+               ⭐ Ver documento en Google Drive
+            </a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 📗 MÓDULO 2 -->
+    <section id="modulo2"><h2>Módulo 2</h2></section>
+    <section id="modulo3"><h2>Módulo 3</h2></section>
+    <section id="modulo4"><h2>Módulo 4</h2></section>
+  </main>
+
+  <!-- 💐 PIE -->
+  <footer>© 2025 Blog de Gerencia y Mercadeo | Creado por Milena Peña 💖</footer>
+
+  <!-- 🎀 SCRIPT -->
+  <script>
+    function mostrarSeccion(id) {
+      const secciones = document.querySelectorAll('section');
+      secciones.forEach(sec => sec.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
